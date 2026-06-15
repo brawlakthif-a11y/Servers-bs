@@ -10,16 +10,20 @@ const LoadCSV = require("./Assets/LoadCSV")
 LoadCSV.loadCSV()
 
 const server = new net.Server();
-const PORT = config.port;
+
+// --- ИСПРАВЛЕНИЕ ЗДЕСЬ ---
+// Render сам дает нам порт через process.env.PORT. 
+// Если его нет (например, на локалке), используем порт из конфига.
+const PORT = process.env.PORT || config.port; 
+// -------------------------
 
 process.on('SIGINT', async () => {
   console.log('\nReceived SIGINT signal. Performing cleanup...');
-
-  console.log('Cleanup complete. Shutting down server.');
   server.close();
   process.exit();
 });
 
+// ... дальше твой код без изменений (глобальные переменные, server.on('connection') и т.д.) ...
 global.sessionsMap = new Map();
 global.online = 0;
 

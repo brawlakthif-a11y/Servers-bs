@@ -44,23 +44,6 @@ class LoginMessage extends PiranhaMessage {
     this.session.lowID = account.lowID;
     this.session.Resources = account.Resources;
 	
-    const unlockCardsArray = Object.values(global.unlockCards);
-    if (unlockCardsArray.length > account.brawlers.length) {
-        unlockCardsArray.forEach((card, i) => {
-            if (!account.brawlers.some(brawler => brawler.cardID === card)) {
-                account.brawlers.push({
-                    id: i,
-                    cardID: card,
-                    unlocked: i === 0,
-                    level: 0,
-                    points: 0,
-                    trophies: 0
-                });
-            }
-        });
-        await database.replaceValue(this.session.lowID, 'brawlers', account.brawlers);
-    }        
-	
     await new LoginOKMessage(this.session).send();
     await new OwnHomeDataMessage(this.session, account).send(); 
   }
